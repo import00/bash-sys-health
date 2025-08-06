@@ -20,3 +20,10 @@ log "Opening hours: $busy"
 usage=$(( $busy * 100 / $total ))
 log "Usage percentage: $usage%"
 log
+log "RAM and swap:"
+log "--------------------------------"
+used_memory=$( free -h | awk '/Mem:/ {print $3}' )
+log "Memory usage: $used_memory"
+used_swap=$( free -h | awk '/Swap:/ {print $3}' )
+log "Swap usage: $used_swap"
+log
