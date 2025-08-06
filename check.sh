@@ -9,7 +9,8 @@ log() {
 }
 log "$data"
 read -r cpu user nice system idle iowait irq softirq steal guest guest nice <<< "$(grep 'cpu ' /proc/stat)"
-total=$(( $user + $nice + $system + $idle + $iowait + $irq + $softirq + $steal +$guest + $guest_nice ))
+total=$(( $user + $nice + $system + $idle + $iowait + $irq + $softirq + $steal 
++ $guest + $guest_nice ))
 log "CPU:"
 log "--------------------------------"
 log "Total CPU uptime: $total"
