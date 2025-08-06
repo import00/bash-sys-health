@@ -27,3 +27,13 @@ log "Memory usage: $used_memory"
 used_swap=$( free -h | awk '/Swap:/ {print $3}' )
 log "Swap usage: $used_swap"
 log
+log "Checking active connection:"
+log "--------------------------------"
+net=$( ss -tun )
+log "$net"
+log
+log
+log
+exit 0
+echo "Critical error" >> "$err"
+exit 1
